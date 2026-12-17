@@ -2,7 +2,7 @@
 
 ## Introduction
 
-VMSA-2026-0012 was released on December 17, 2026, with updates for vCenter and other products. Its fixed vCenter versions also contain the fixes from this advisory. The ESX vulnerability in VMSA-2026-0012 was resolved in the same patch set as this advisory, so hosts that run the fixed ESX versions in this advisory may not need another update. Please see the [VMSA-2026-0012 Questions & Answers](https://brcm.tech/vmsa-2026-0012-qna) for current guidance.
+VMSA-2026-0012 was released on December 17, 2026, with updates for vCenter and other products. Its fixed vCenter versions also contain the fixes from this advisory. The ESX vulnerability in VMSA-2026-0012 was resolved in the same patch set as this advisory, so hosts that run the fixed ESX versions in this advisory do not need another update for it. Please see the [VMSA-2026-0012 Questions & Answers](https://brcm.tech/vmsa-2026-0012-qna) for current guidance.
 
 On November 24, 2026, Broadcom released a critical VMware Security Advisory (VMSA), VMSA-2026-0011, addressing security vulnerabilities found and resolved in VMware ESX, VMware vCenter, VMware Workstation, VMware Fusion, VMware Tools, and VMware Avi Load Balancer. ESX and vCenter are part of the larger VMware Cloud Foundation (VCF), VMware vSphere Foundation (VVF), VMware Telco Cloud Platform, and VMware Telco Cloud Infrastructure software stacks.
 
@@ -118,7 +118,7 @@ VMSA-2026-0012 resolves additional vCenter issues, and its fixed vCenter version
 
 Yes. ESX is affected by CVE-2026-123910, CVE-2026-123911, CVE-2026-123912, CVE-2026-123913, CVE-2026-123914, CVE-2026-123915, and CVE-2026-123916. The fixed versions are ESX 9.1.2 for 9.1.x, the ESX 9.0.2 express patch for 9.0.x, and ESX 8.0 U3m (ESXi80U3m) for 8.0. For ESX 9.0.x, the express patch resolves all of these issues except CVE-2026-123914 and CVE-2026-123915, which the advisory lists as Patch Pending.
 
-The ESX vulnerability in VMSA-2026-0012 was resolved in the same patch set as this advisory, so hosts at these fixed versions may not need another update. Compare your versions with the fixed versions in VMSA-2026-0012. See the [VMSA-2026-0012 Questions & Answers](https://brcm.tech/vmsa-2026-0012-qna).
+The ESX vulnerability in VMSA-2026-0012 was resolved in the same patch set as this advisory, so hosts at these fixed versions do not need another update for it. See the [VMSA-2026-0012 Questions & Answers](https://brcm.tech/vmsa-2026-0012-qna).
 
 ### 14. Do I have to update the vSAN Witness Appliance?
 
