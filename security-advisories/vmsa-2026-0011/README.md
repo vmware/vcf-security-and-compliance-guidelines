@@ -2,6 +2,8 @@
 
 ## Introduction
 
+VMSA-2026-0012 was released on December 17, 2026, with updates for vCenter and other products. Its fixed vCenter versions also contain the fixes from this advisory. The ESX vulnerability in VMSA-2026-0012 was resolved in the same patch set as this advisory, so hosts that run the fixed ESX versions in this advisory may not need another update. Please see the [VMSA-2026-0012 Questions & Answers](https://brcm.tech/vmsa-2026-0012-qna) for current guidance.
+
 On November 24, 2026, Broadcom released a critical VMware Security Advisory (VMSA), VMSA-2026-0011, addressing security vulnerabilities found and resolved in VMware ESX, VMware vCenter, VMware Workstation, VMware Fusion, VMware Tools, and VMware Avi Load Balancer. ESX and vCenter are part of the larger VMware Cloud Foundation (VCF), VMware vSphere Foundation (VVF), VMware Telco Cloud Platform, and VMware Telco Cloud Infrastructure software stacks.
 
 The VMSA will always be the source of truth for which products and versions are affected and the proper patches to keep your organization secure. This document is a supplement to the advisory and includes self-service information to help you and your organization decide how to respond.
@@ -12,7 +14,7 @@ Please check release levels closely, as some software versions delivered with VM
 
 VMSA-2026-0009 also resolved issues in SDDC Manager, which this advisory does not update. If you have not applied the SDDC Manager update from VMSA-2026-0009, apply it separately (question 19). This advisory also includes a VMware Tools update. Updating vCenter and ESX does not update VMware Tools inside virtual machines, so plan that update separately (question 18).
 
-This advisory covers a total of twenty-three issues. Seven are in vCenter: an authentication bypass and three denial-of-service issues in the VMware Directory Service, an arbitrary file write while processing certain archives, a local privilege escalation in a vpxd service script, and a security policy enforcement failure in the vSphere Distributed Switch (vDS). Seven are in ESX: a heap out-of-bounds write and a use-after-free in the I/O filter service, an out-of-bounds write in the Extensible Host Controller Interface (XHCI) USB controller, a stack-based buffer overflow in the VMkernel, a security bypass in the host configuration store, a signature verification bypass, and a denial of service in guest RPC. The XHCI and guest RPC issues also affect Workstation and Fusion. Eight are in Avi Load Balancer: an insecure deserialization, a local privilege escalation, a command injection, three sensitive information disclosures, an authentication bypass, and a directory traversal. One is in VMware Tools: a denial of service in the VMware Guest Authentication (VGAuth) service.
+This advisory covers a total of twenty-three issues. Seven are in vCenter: an authentication bypass and three denial-of-service issues in the VMware Directory Service, an arbitrary file write while processing certain archives, a local privilege escalation in a vpxd service script, and a security policy enforcement failure in the vSphere Distributed Switch (vDS). Seven are in ESX: a heap out-of-bounds write and a use-after-free in the I/O filter service, an out-of-bounds write in the Extensible Host Controller Interface (XHCI) USB controller, a stack-based buffer overflow in the VMkernel, a security bypass in the host configuration store, a signature verification bypass, and a denial of service in guest RPC. The XHCI and guest RPC issues also affect Workstation and Fusion. Eight are in Avi Load Balancer: an insecure deserialization, a local privilege escalation, a command injection, four sensitive information disclosures, and a directory traversal. One is in VMware Tools: a denial of service in the VMware Guest Authentication (VGAuth) service.
 
 The most severe issues permit an attacker with network access to vCenter to bypass authentication and gain unauthorized access to the system, and an attacker with network access to ESX to execute code on the host. An attacker with network access to vCenter may also cause a denial of service of the VMware Directory Service. The XHCI issue permits an attacker with local administrative privileges in a virtual machine to execute code as the virtual machine executable (VMX) process that runs the virtual machine on the host. On ESX, that exploitation is contained within the VMX sandbox. On Workstation and Fusion, it may lead to code execution on the machine where Workstation or Fusion is installed. The other issues require existing access or privileges, such as access to the vCenter backup repository, a compromised vpxd service account, privileges inside a virtual machine or its VMX process, root privileges on ESX, or an authenticated or administrative account on Avi Load Balancer.
 
@@ -20,7 +22,7 @@ You are affected if you are running any version of VMware vCenter, VMware ESX, V
 
 ## Current Update
 
-This document reflects VMSA-2026-0011, the initial advisory, published November 24, 2026.
+This document reflects VMSA-2026-0011, the initial advisory, published November 24, 2026. On December 17, 2026, we updated this document to point readers to VMSA-2026-0012.
 
 ## Next Expected Update
 
@@ -28,7 +30,7 @@ There is not a regular update schedule for this document; it will be updated as 
 
 ## Relevant Links
 
-- [VMware Security Advisory VMSA-2026-0011](https://support.broadcom.com/web/ecx/security-advisory?segment=VC) (the security advisory itself)
+- [VMware Security Advisory VMSA-2026-0011](https://support.broadcom.com/web/ecx/support-content-notification/-/external/content/SecurityAdvisories/0/39626) (the security advisory itself)
 - [VMSA-2026-0011 Questions & Answers](https://brcm.tech/vmsa-2026-0011-qna) (this document's link)
 - [vSphere Security Configuration & Hardening Guides](https://brcm.tech/vcf-scg) (the reference for hardening VMware vSphere and Cloud Foundation, virtual machines, and in-guest settings like VMware Tools)
 - [VMware Cloud Foundation Security Advisories](https://support.broadcom.com/web/ecx/security-advisory?segment=VC) (list of all disclosed security vulnerabilities)
@@ -69,12 +71,12 @@ Twenty-three:
 - vCenter: CVE-2026-123903 (authentication bypass in the VMware Directory Service), CVE-2026-123904 (arbitrary file write), CVE-2026-123905, CVE-2026-123906, and CVE-2026-123907 (denial of service in the VMware Directory Service), CVE-2026-123908 (local privilege escalation), and CVE-2026-123909 (vSphere Distributed Switch security policy enforcement failure).
 - ESX: CVE-2026-123910 (heap out-of-bounds write in the I/O filter service), CVE-2026-123911 (use-after-free in the I/O filter service), CVE-2026-123913 (VMkernel stack-based buffer overflow), CVE-2026-123914 (host configuration store security bypass), and CVE-2026-123915 (signature verification bypass).
 - ESX, Workstation, and Fusion: CVE-2026-123912 (XHCI USB controller out-of-bounds write) and CVE-2026-123916 (guest RPC denial of service).
-- Avi Load Balancer: CVE-2026-123919 (insecure deserialization), CVE-2026-123920 (local privilege escalation), CVE-2026-123921 (command injection), CVE-2026-123922 (disclosure of password hashes), CVE-2026-123923 (authentication bypass to the service engine routing management interface), CVE-2026-123924 (disclosure of SSH credentials), CVE-2026-123925 (directory traversal), and CVE-2026-123926 (read access to resources beyond the user's intended privileges).
+- Avi Load Balancer: CVE-2026-123919 (insecure deserialization), CVE-2026-123920 (local privilege escalation), CVE-2026-123921 (command injection), CVE-2026-123922 (disclosure of password hashes), CVE-2026-123923 (access to the service engine routing management interface with a credential that is the same on every installation), CVE-2026-123924 (access to resources beyond the user's intended privileges on the Avi Controller), CVE-2026-123925 (directory traversal), and CVE-2026-123926 (read access to resources beyond the user's intended privileges).
 - VMware Tools: CVE-2026-123918 (denial of service in the VGAuth service).
 
 ### 5. What is the severity of the vulnerabilities?
 
-The advisory as a whole is rated Critical. Individual scores range from 3.4 to 9.8, scored using version 3.1 of the Common Vulnerability Scoring System (CVSS). CVE-2026-123912 has two scores: 9.3 for Workstation and Fusion, and 8.5 for ESX, where exploitation is contained within the VMX sandbox.
+The advisory as a whole is rated Critical. Individual scores range from 3.4 to 9.8, scored using version 3.1 of the Common Vulnerability Scoring System (CVSS). CVE-2026-123912 has two scores: 9.3 for Workstation and Fusion, and 8.4 for ESX, where exploitation is contained within the VMX sandbox.
 
 ### 6. Are there additional details about the vectors of the vulnerabilities?
 
@@ -110,9 +112,13 @@ The two most severe ESX issues, CVE-2026-123910 and CVE-2026-123911, do not requ
 
 Yes. vCenter is affected by CVE-2026-123903, CVE-2026-123904, CVE-2026-123905, CVE-2026-123906, CVE-2026-123907, CVE-2026-123908, and CVE-2026-123909. The fixed versions are vCenter 9.1.2 for 9.1.x, the vCenter 9.0.2 express patch for 9.0.x, and vCenter 8.0 U3m for 8.0.
 
+VMSA-2026-0012 resolves additional vCenter issues, and its fixed vCenter versions also contain these fixes. See the [VMSA-2026-0012 Questions & Answers](https://brcm.tech/vmsa-2026-0012-qna).
+
 ### 13. Do I have to update VMware ESX?
 
-Yes. ESX is affected by CVE-2026-123910, CVE-2026-123911, CVE-2026-123912, CVE-2026-123913, CVE-2026-123914, CVE-2026-123915, and CVE-2026-123916. The fixed versions are ESX 9.1.2 for 9.1.x, the ESX 9.0.2 express patch for 9.0.x, and ESX 8.0 U3m (ESXi80U3m) for 8.0.
+Yes. ESX is affected by CVE-2026-123910, CVE-2026-123911, CVE-2026-123912, CVE-2026-123913, CVE-2026-123914, CVE-2026-123915, and CVE-2026-123916. The fixed versions are ESX 9.1.2 for 9.1.x, the ESX 9.0.2 express patch for 9.0.x, and ESX 8.0 U3m (ESXi80U3m) for 8.0. For ESX 9.0.x, the express patch resolves all of these issues except CVE-2026-123914 and CVE-2026-123915, which the advisory lists as Patch Pending.
+
+The ESX vulnerability in VMSA-2026-0012 was resolved in the same patch set as this advisory, so hosts at these fixed versions may not need another update. Compare your versions with the fixed versions in VMSA-2026-0012. See the [VMSA-2026-0012 Questions & Answers](https://brcm.tech/vmsa-2026-0012-qna).
 
 ### 14. Do I have to update the vSAN Witness Appliance?
 
@@ -124,7 +130,7 @@ Yes. Workstation and Fusion are affected by CVE-2026-123912 and CVE-2026-123916.
 
 ### 16. I am already running VCF 9.1.1. Am I already protected?
 
-Only from CVE-2026-123916. The advisory notes that CVE-2026-123916 was first resolved in VCF 9.1.1, VCF 5.2.4, ESX 8.0 U3j, and Workstation and Fusion 26H1. Those versions are still affected by the other issues in this advisory. Update to the fixed versions listed in the VMSA, which contain the fixes for all of them.
+No. VCF 9.1.1 is affected by the issues in this advisory. Update to the fixed versions listed in the VMSA. The advisory notes that some issues were first addressed in older releases, and that the versions in its response matrix are the latest available and contain all of the fixes.
 
 ### 17. Do I have to update VMware Avi Load Balancer?
 
@@ -135,7 +141,7 @@ Avi Load Balancer 32.1.4 resolves all eight issues and is the recommended versio
 - 31.2.3 resolves CVE-2026-123919 and CVE-2026-123921, for systems running 31.x, 30.x, and 22.1.x;
 - 30.2.7 resolves CVE-2026-123920, for systems running 30.x;
 - 32.1.3-2p1 resolves CVE-2026-123926, for systems running 32.1.3;
-- 32.1.2-2p3 resolves CVE-2026-123926, for systems running 32.1.1, 32.1.2, and 31.x.
+- 32.1.2-2p3 resolves CVE-2026-123926, for systems running 32.1.1 and 32.1.2.
 
 CVE-2026-123922, CVE-2026-123923, CVE-2026-123924, and CVE-2026-123925 are resolved only in 32.1.4. Avi Load Balancer 30.x and 22.x are not affected by CVE-2026-123926.
 
@@ -159,7 +165,7 @@ No. VCF Networking, formerly VMware NSX, is not affected by this VMSA.
 
 ### 21. Will there be a patch for VMware Cloud Foundation?
 
-Yes, fixed versions and instructions are listed and linked in the VMSA. For VMware Cloud Foundation and VMware vSphere Foundation 9.1.x, the fixed versions are vCenter 9.1.2 and ESX 9.1.2. For 9.0.x, they are the vCenter and ESX 9.0.2 express patches. For VMware Cloud Foundation 5.x, the advisory lists 5.2.5 as the fixed version for vCenter and ESX and links the asynchronous patching process described in [KB 88287](https://knowledge.broadcom.com/external/article?legacyId=88287). VCF 5.x customers apply vCenter 8.0 U3m and ESX 8.0 U3m using that process. Updating SDDC Manager to 5.2.5 for VMSA-2026-0009 does not update ESX, so apply ESX 8.0 U3m even if SDDC Manager already runs 5.2.5. Refer to the VMSA itself for the instructions for your version. VMware Tools in virtual machines is updated separately, and its fixed versions are 13.1.10 for 13.x, and 12.5.6 for 12.x and 11.x (question 18).
+Yes, fixed versions and instructions are listed and linked in the VMSA. For VMware Cloud Foundation and VMware vSphere Foundation 9.1.x, the fixed versions are vCenter 9.1.2 and ESX 9.1.2. For 9.0.x, they are the vCenter and ESX 9.0.2 express patches. On ESX 9.0.x, the fixes for CVE-2026-123914 and CVE-2026-123915 are still pending (question 13). For VMware Cloud Foundation 5.x, the advisory lists 5.2.5 as the fixed version for vCenter and ESX and links the asynchronous patching process described in [KB 88287](https://knowledge.broadcom.com/external/article?legacyId=88287). VCF 5.x customers apply vCenter 8.0 U3m and ESX 8.0 U3m using that process. Updating SDDC Manager to 5.2.5 for VMSA-2026-0009 does not update ESX, so apply ESX 8.0 U3m even if SDDC Manager already runs 5.2.5. Refer to the VMSA itself for the instructions for your version. VMware Tools in virtual machines is updated separately, and its fixed versions are 13.1.10 for 13.x, and 12.5.6 for 12.x and 11.x (question 18).
 
 ### 22. Will there be a patch for VMware Telco Cloud Platform and VMware Telco Cloud Infrastructure?
 
@@ -167,7 +173,7 @@ Yes. Please follow the instructions linked in the VMSA itself.
 
 ### 23. Are there workarounds for these vulnerabilities?
 
-Not as listed by Broadcom. Questions 24 and 25 discuss two partial mitigations, removing the XHCI USB controller from virtual machines and restricting network access to the ESX I/O filter service, and explain why updating is the better path. There may be other mitigations and compensating controls available in your organization, depending on your security posture, defense-in-depth strategies, and configurations of perimeter firewalls, appliance firewalls, and ESX host firewalls. All organizations must decide for themselves whether to rely on those protections; Broadcom and VMware Global Support (GS) cannot decide for you what is appropriate for your organization.
+For ESX 8.0, the advisory lists [KB 463535](https://knowledge.broadcom.com/external/article/463535) as a workaround for CVE-2026-123910 and CVE-2026-123911. It lists no workarounds for the other issues. Questions 24 and 25 discuss two partial mitigations, removing the XHCI USB controller from virtual machines and restricting network access to the ESX I/O filter service, and explain why updating is the better path. There may be other mitigations and compensating controls available in your organization, depending on your security posture, defense-in-depth strategies, and configurations of perimeter firewalls, appliance firewalls, and ESX host firewalls. All organizations must decide for themselves whether to rely on those protections; Broadcom and VMware Global Support (GS) cannot decide for you what is appropriate for your organization.
 
 For assistance that is tailored to your environment and organization please contact your account team about VMware Professional Services.
 
@@ -189,7 +195,7 @@ Remove the controller from the virtual machine's Edit Settings dialog in the vSp
 
 ### 25. Can I restrict network access to the ESX I/O filter service as a workaround for CVE-2026-123910 and CVE-2026-123911?
 
-Network access control can be a mitigation for many security issues, and is recommended as a general best practice for security. For the ESX I/O filter service, limiting the systems that can reach it only resolves a small portion of the issues in this VMSA, and may negatively impact the operation of the cluster and the availability of workloads and storage. Please apply the software updates instead.
+For ESX 8.0, the advisory lists a workaround for these two issues in [KB 463535](https://knowledge.broadcom.com/external/article/463535). Network access control can be a mitigation for many security issues, and is recommended as a general best practice for security. For the ESX I/O filter service, limiting the systems that can reach it only resolves a small portion of the issues in this VMSA, and may negatively impact the operation of the cluster and the availability of workloads and storage. Please apply the software updates instead.
 
 ### 26. What does CVE-2026-123909 mean for vSphere Distributed Switch security policies?
 
