@@ -246,7 +246,7 @@ Presume that it does. Broadcom does not evaluate products past their End of Gene
 
 ### 40. Does this impact VMware vSphere 7.0?
 
-Presume that it does. VMware vSphere 7 reached End of General Support on October 2, 2025, and the advisory does not list vCenter 7.0 or ESX 7.0. If your organization has an active extended support contract, contact Broadcom Support directly. Broadcom strongly encourages customers running downlevel versions to upgrade to VCF 9.1.
+Presume that it does. VMware vSphere 7 reached End of General Support on October 2, 2025, and the advisory does not list vCenter 7.0 or ESX 7.0. The ESX 7.0 patch that Broadcom Support made available to extended support customers for VMSA-2026-0011 also resolves the ESX vulnerability in this advisory. If your organization has an active extended support contract, contact Broadcom Support directly. Broadcom strongly encourages customers running downlevel versions to upgrade to VCF 9.1.
 
 ### 41. Do I have to update to vSphere 8 Update 3 to receive this patch on vSphere 8 or VCF 5.x?
 
